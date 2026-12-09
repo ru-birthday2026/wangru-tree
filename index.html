@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>王茹，23 岁生日快乐</title>
+    <meta name="description" content="一棵会发光的粒子圣诞树，和藏在照片里的祝福。">
+    <meta name="theme-color" content="#0d0716">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wangru.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three.module.min.js",
+            "three/addons/": "./vendor/addons/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">正在点亮这棵树…</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <header class="top-copy">
+            <span class="kicker">MERRY CHRISTMAS &nbsp;·&nbsp; A LITTLE UNIVERSE FOR YOU</span>
+            <h1>王茹，23 岁生日快乐</h1>
+            <p>生辰恰逢圣诞，是专属于你的双倍浪漫 ✨</p>
+        </header>
+
+        <div class="bottom-block">
+        <div class="gallery" id="gallery">
+            <button class="ph" data-index="0" type="button">
+                <img src="images/card1.jpg" alt="">
+                <span>眼底有星光</span>
+            </button>
+            <button class="ph" data-index="1" type="button">
+                <img src="images/card4.jpg" alt="">
+                <span>所求皆如愿</span>
+            </button>
+            <button class="ph" data-index="2" type="button">
+                <img src="images/card6.jpg" alt="">
+                <span>温暖朝夕</span>
+            </button>
+        </div>
+        <p class="hint-text">拖动旋转 · 双指 / 滚轮缩放 · 点照片看祝福</p>
+        </div>
+    </div>
+
+    <!-- 点开照片的大图 -->
+    <div id="lightbox" hidden>
+        <div class="lb-backdrop" data-close="1"></div>
+        <figure class="lb-figure">
+            <img id="lb-img" src="" alt="">
+            <figcaption>
+                <span class="lb-index" id="lb-index"></span>
+                <span class="lb-text" id="lb-text"></span>
+            </figcaption>
+        </figure>
+        <button class="lb-close" id="lb-close" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <button id="music" type="button" aria-pressed="false">♪ 开启音乐</button>
+
+    <div id="webcam-wrapper" hidden>
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="debug-info">—</div>
+        <div id="status-info">加载中…</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
